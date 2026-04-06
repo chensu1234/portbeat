@@ -1,0 +1,121 @@
+# portbeat configuration example
+# Copy this file to config.yaml and edit to your needs.
+
+# =============================================================================
+# Global Settings
+# =============================================================================
+
+# Default check interval for all targets (can be overridden per target)
+check_interval: 30s
+
+# Default connection timeout
+timeout: 5s
+
+# Number of concurrent scanner workers
+workers: 10
+
+# Log level: debug | info | warn | error
+log_level: info
+
+# Log file path
+log_file: log/portbeat.log
+
+# State file path (auto-created)
+state_file: var/portbeat.state.json
+
+# =============================================================================
+# Targets — services to monitor
+# =============================================================================
+
+targets:
+  # --- Local services ---
+  - name: ssh-local
+    host: localhost
+    port: 22
+    enabled: true
+    # interval: 10s    # Per-target override
+    # timeout: 3s     # Per-target override
+
+  - name: nginx-local
+    host: localhost
+    port: 80
+    enabled: true
+
+  - name: postgres-local
+    host: localhost
+    port: 5432
+    enabled: true
+
+  # --- Remote services ---
+  - name: dns-google-tcp
+    host: 8.8.8.8
+    port: 53
+    protocol: tcp
+
+  - name: dns-google-udp
+    host: 8.8.8.8
+    port: 53
+    protocol: udp
+
+  - name: github-api
+    host: api.github.com
+    port: 443
+    protocol: tcp
+
+  - name: cloudflare-web
+    host: cloudflare.com
+    port: 443
+    protocol: tcp
+
+  # --- Disabled example ---
+  # - name: broken-service
+  #   host: localhost
+  #   port: 9999
+  #   enabled: false
+
+# =============================================================================
+# Notifications
+# =============================================================================
+
+notifications:
+  # Minimum time between alerts for the same target
+  cooldown: 5m
+
+  # --- Slack ---
+  slack:
+    enabled: false
+    webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+    channel: "#alerts"
+    username: portbeat
+
+  # --- Discord ---
+  discord:
+    enabled: false
+    webhook_url: "https://discord.com/api/webhooks/YOUR/WEBHOOK"
+    username: portbeat
+
+  # --- Generic HTTP Webhook ---
+  webhook:
+    enabled: false
+    url: "https://your-webhook-endpoint.com/alert"
+    headers:
+      Authorization: "Bearer your-token-here"
+      X-Custom-Header: "value"
+
+# =============================================================================
+# Web API Server
+# =============================================================================
+
+web:
+  enabled: true
+  port: 9090
+  status_path: /status
+
+# =============================================================================
+# Prometheus Metrics
+# =============================================================================
+
+metrics:
+  enabled: true
+  port: 9090        # Shares the same port as web server
+  path: /metrics

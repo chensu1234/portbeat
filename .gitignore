@@ -1,0 +1,36 @@
+# Binaries
+/bin/
+*.exe
+
+# Test binary
+*.test
+
+# Output of go coverage
+*.out
+coverage.html
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# State files (runtime, generated) — keep var/gitkeep
+var/*.json
+!var/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# Build artifacts
+dist/
+build/
